@@ -1,14 +1,13 @@
-# PhysAlign
+# PhysiCo
 
-PhysAlign is a federated learning framework for remote photoplethysmography (rPPG), enabling privacy-preserving heart rate estimation from facial videos across heterogeneous client data distributions.
+PhysiCo is a federated learning framework for remote photoplethysmography (rPPG), enabling privacy-preserving heart rate estimation from facial videos across heterogeneous client data distributions.
 
-The framework implements the **PhysAlign** algorithm — a personalized federated learning approach that aggregates rPPG models across distributed clients while preserving local domain characteristics. It supports two real-world heterogeneity scenarios and seven state-of-the-art model architectures.
+The framework implements the **PhysiCo** algorithm — a federated learning approach that aggregates rPPG models across distributed clients while preserving local domain characteristics. It supports two real-world heterogeneity scenarios and seven state-of-the-art model architectures.
 
 ---
 
 ## Features
 
-- **Federated Learning**: PhysAlign algorithm with FedAvg-style aggregation weighted by client sample counts
 - **Two data heterogeneity modes**:
   - `label_skew`: Single dataset (VIPL-HR) partitioned by Dirichlet distribution
   - `real_world`: Multiple datasets (VIPL, UBFC, PURE, COHFACE, BUAA), one per client
@@ -21,7 +20,7 @@ The framework implements the **PhysAlign** algorithm — a personalized federate
 ## Project Structure
 
 ```
-PhysAlign/
+PhysiCo/
 ├── main.py                        # Training entry point
 ├── evaluate.py                    # Video-level evaluation
 ├── requirements.txt
@@ -36,10 +35,10 @@ PhysAlign/
 ├── system/
 │   ├── servers/
 │   │   ├── server_base.py         # Base federated server
-│   │   └── server_physalign.py    # PhysAlign server (training loop)
+│   │   └── server_PhysiCo.py    # PhysiCo server (training loop)
 │   ├── clients/
 │   │   ├── client_base.py         # Base client (data loading, evaluation)
-│   │   └── client_physalign.py    # PhysAlign client (local training)
+│   │   └── client_PhysiCo.py    # PhysiCo client (local training)
 │   ├── models/
 │   │   ├── ViT.py                 # Vision Transformer
 │   │   ├── PhysNet.py             # PhysNet (Yu et al., BMVC 2019)
@@ -61,8 +60,8 @@ PhysAlign/
 ## Installation
 
 ```bash
-git clone https://github.com/your-org/PhysAlign.git
-cd PhysAlign
+git clone https://github.com/your-org/PhysiCo.git
+cd PhysiCo
 pip install -r requirements.txt
 ```
 
@@ -192,7 +191,7 @@ Use `--load_ckpt -1` to automatically select the last checkpoint.
 
 ## License
 
-The core PhysAlign code is released under the MIT License.
+The core PhysiCo code is released under the MIT License.
 
 PhysNet code is adapted from [Yu et al., BMVC 2019](https://github.com/ZitongYu/PhysNet) under MIT License.
 
@@ -204,4 +203,4 @@ The Mamba SSM implementation in `system/models/mamba/` is from [alxndrTL/mamba.p
 
 ## Citation
 
-If you use PhysAlign in your research, please cite the relevant model papers listed in the table above.
+If you use PhysiCo in your research, please cite the relevant model papers listed in the table above.
